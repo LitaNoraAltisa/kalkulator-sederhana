@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Kalkulator</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #85313f, #85313f);
+            font-family: Arial, sans-serif;
+        }
+
+        .card {
+            background: linear-gradient(180deg, #c01b73, #c01b73);
+            width: 350px;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        .card h2 {
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+            font-size: 16px;
+        }
+
+        .operator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .operator button {
+            width: 60px;
+            height: 40px;
+            border: none;
+            border-radius: 8px;
+            background: #c44569;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .operator button:hover {
+            background: #a83757;
+        }
+
+        .action {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .hitung {
+            background: #227093;
+            color: white;
+            border: none;
+            padding: 10px;
+            width: 48%;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .reset {
+            background: #b33939;
+            color: white;
+            border: none;
+            padding: 10px;
+            width: 48%;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .hasil {
+            border: 2px solid #c44569;
+            border-radius: 8px;
+            padding: 10px;
+            font-weight: bold;
+            background: #fff;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Kalkulator</h2>
+
+    <input type="number" id="angka1" placeholder="Masukkan angka pertama">
+    <input type="number" id="angka2" placeholder="Masukkan angka kedua">
+
+    <div class="operator">
+        <button onclick="setOperator('+')">+</button>
+        <button onclick="setOperator('-')">−</button>
+        <button onclick="setOperator('*')">×</button>
+        <button onclick="setOperator('/')">÷</button>
+    </div>
+
+    <div class="action">
+        <button class="hitung" onclick="hitung()">Hitung</button>
+        <button class="reset" onclick="reset()">Reset</button>
+    </div>
+
+    <div class="hasil" id="hasil">Hasil:</div>
+</div>
+
+<script>
+    let operator = '';
+
+    function setOperator(op) {
+        operator = op;
+    }
+
+    function hitung() {
+        let a = parseFloat(document.getElementById("angka1").value);
+        let b = parseFloat(document.getElementById("angka2").value);
+        let hasil;
+
+        if (isNaN(a) || isNaN(b)) {
+            document.getElementById("hasil").innerText = "Hasil: input belum lengkap";
+            return;
+        }
+
+        switch (operator) {
+            case '+':
+                hasil = a + b;
+                break;
+            case '-':
+                hasil = a - b;
+                break;
+            case '*':
+                hasil = a * b;
+                break;
+            case '/':
+                hasil = b !== 0 ? a / b : "Tidak bisa dibagi 0";
+                break;
+            default:
+                hasil = "Pilih operator";
+        }
+
+        document.getElementById("hasil").innerText = "Hasil: " + hasil;
+    }
+
+    function reset() {
+        document.getElementById("angka1").value = "";
+        document.getElementById("angka2").value = "";
+        document.getElementById("hasil").innerText = "Hasil:";
+        operator = '';
+    }
+</script>
+
+</body>
+</html>
